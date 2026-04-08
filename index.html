@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parichit Sharma — Team Lead CSM · Lyon</title>
+<style>
+  :root {
+    --bg-white: #FFFFFF;
+    --bg-light: #F5F5F7;
+    --bg-dark: #1D1D1F;
+    --bg-black: #000000;
+    --text-primary-light: #1D1D1F;
+    --text-secondary-light: #6E6E73;
+    --text-primary-dark: #F5F5F7;
+    --text-secondary-dark: #A1A1A6;
+    --accent-blue: #0071E3;
+    --accent-blue-hover: #0077ED;
+    --accent-navy: #1D3557;
+    --accent-navy-light: #2B5797;
+    --accent-blue-soft: #5E9EFF;
+    --divider-light: rgba(0,0,0,0.1);
+    --divider-dark: rgba(255,255,255,0.1);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg-white);
+    color: var(--text-primary-light);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; width: 100%; height: 48px; z-index: 9999;
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: saturate(180%) blur(20px);
+    -webkit-backdrop-filter: saturate(180%) blur(20px);
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 24px; font-size: 14px;
+  }
+  .nav-name { font-weight: 600; color: var(--text-primary-light); letter-spacing: -0.01em; }
+  .nav-links { display: flex; gap: 24px; list-style: none; }
+  .nav-links a { color: var(--text-secondary-light); text-decoration: none; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--accent-blue); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; background: var(--bg-black);
+    display: flex; align-items: center; justify-content: center;
+    text-align: center; padding: 120px 24px 80px;
+  }
+  .hero-content { max-width: 780px; display: flex; flex-direction: column; align-items: center; }
+  .hero-eyebrow {
+    font-size: 13px; font-weight: 500; letter-spacing: 0.1em;
+    text-transform: uppercase; color: #86868B; margin-bottom: 16px;
+  }
+  .hero h1 {
+    font-size: 64px; font-weight: 700; line-height: 1.04; letter-spacing: -0.015em;
+    color: var(--text-primary-dark); margin-bottom: 24px;
+  }
+  .hero h1 span { color: var(--accent-blue-soft); }
+  .hero-sub {
+    font-size: 22px; font-weight: 400; line-height: 1.45;
+    color: var(--text-secondary-dark); max-width: 600px; margin-bottom: 48px;
+  }
+  .cta-group { display: flex; gap: 16px; align-items: center; justify-content: center; flex-wrap: wrap; }
+  .cta-button {
+    display: inline-block; background: var(--accent-blue); color: white;
+    padding: 14px 28px; border-radius: 980px; font-size: 17px; font-weight: 400;
+    text-decoration: none; transition: background 0.3s ease;
+  }
+  .cta-button:hover { background: var(--accent-blue-hover); }
+  .cta-link {
+    display: inline-block; color: var(--accent-blue-soft); font-size: 17px;
+    text-decoration: none; padding: 14px 8px;
+  }
+  .cta-link:hover { text-decoration: underline; }
+
+  /* SECTIONS */
+  section { padding: 100px 24px; }
+  .section-inner { max-width: 980px; margin: 0 auto; }
+  .section-header { text-align: center; margin-bottom: 64px; }
+
+  .eyebrow {
+    display: block; font-size: 13px; font-weight: 500; letter-spacing: 0.08em;
+    text-transform: uppercase; margin-bottom: 12px;
+  }
+  .light-section .eyebrow { color: var(--accent-navy); }
+  .dark-section .eyebrow { color: #86868B; }
+
+  .section-heading {
+    font-size: 44px; font-weight: 600; line-height: 1.08; letter-spacing: -0.01em;
+    text-align: center; margin-bottom: 16px;
+  }
+  .light-section .section-heading { color: var(--text-primary-light); }
+  .dark-section .section-heading { color: var(--text-primary-dark); }
+
+  .section-subheading {
+    font-size: 22px; font-weight: 400; line-height: 1.38;
+    text-align: center;
+  }
+  .light-section .section-subheading { color: var(--text-secondary-light); }
+  .dark-section .section-subheading { color: var(--text-secondary-dark); }
+
+  .text-blue-light { color: var(--accent-navy-light); }
+  .text-blue-dark { color: var(--accent-blue-soft); }
+
+  /* SECTION TYPES */
+  .light-section { background: var(--bg-white); }
+  .light-section-alt { background: var(--bg-light); }
+  .dark-section { background: var(--bg-dark); }
+  .dark-section-black { background: var(--bg-black); }
+
+  /* INSIGHT CARDS */
+  .feature-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px; margin-top: 48px;
+  }
+  .feature-card {
+    border-radius: 18px; padding: 40px 32px; text-align: left;
+  }
+  .light-section .feature-card, .light-section-alt .feature-card { background: var(--bg-light); }
+  .dark-section .feature-card { background: rgba(255,255,255,0.06); }
+
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 4px 10px; border-radius: 6px; margin-bottom: 16px;
+  }
+  .badge-green { background: rgba(52,199,89,0.15); color: #34C759; }
+  .badge-blue { background: rgba(0,113,227,0.12); color: #0071E3; }
+  .badge-orange { background: rgba(255,159,10,0.15); color: #FF9F0A; }
+  .badge-purple { background: rgba(175,82,222,0.15); color: #AF52DE; }
+  .badge-teal { background: rgba(90,200,250,0.15); color: #5AC8FA; }
+
+  .feature-card h3 {
+    font-size: 21px; font-weight: 600; line-height: 1.24; letter-spacing: -0.005em;
+    margin-bottom: 12px;
+  }
+  .light-section .feature-card h3, .light-section-alt .feature-card h3 { color: var(--text-primary-light); }
+  .dark-section .feature-card h3 { color: var(--text-primary-dark); }
+
+  .feature-card p {
+    font-size: 17px; line-height: 1.58;
+  }
+  .light-section .feature-card p, .light-section-alt .feature-card p { color: var(--text-secondary-light); }
+  .dark-section .feature-card p { color: var(--text-secondary-dark); }
+
+  /* FIT GRID */
+  .fit-grid {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 0; margin-top: 48px;
+    border: 1px solid var(--divider-light); border-radius: 18px; overflow: hidden;
+  }
+  .fit-row {
+    display: contents;
+  }
+  .fit-cell {
+    padding: 28px 32px;
+    border-bottom: 1px solid var(--divider-light);
+  }
+  .fit-cell:nth-child(odd) { border-right: 1px solid var(--divider-light); background: var(--bg-light); }
+  .fit-cell:nth-child(even) { background: var(--bg-white); }
+  .fit-label {
+    font-size: 12px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.06em; color: var(--accent-navy); margin-bottom: 8px;
+  }
+  .fit-cell h4 { font-size: 18px; font-weight: 600; color: var(--text-primary-light); margin-bottom: 6px; }
+  .fit-cell p { font-size: 15px; line-height: 1.55; color: var(--text-secondary-light); }
+
+  /* 90 DAYS */
+  .moves-list { margin-top: 48px; display: flex; flex-direction: column; gap: 0; }
+  .move-item {
+    display: grid; grid-template-columns: 48px 1fr;
+    gap: 32px; padding: 40px 0;
+    border-top: 1px solid var(--divider-dark);
+    align-items: start;
+  }
+  .move-number {
+    font-size: 36px; font-weight: 700; color: var(--accent-blue-soft);
+    line-height: 1; letter-spacing: -0.02em;
+  }
+  .move-content h3 {
+    font-size: 21px; font-weight: 600; color: var(--text-primary-dark);
+    margin-bottom: 8px;
+  }
+  .move-insight {
+    font-size: 14px; font-weight: 500; color: var(--accent-blue-soft);
+    text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 8px;
+  }
+  .move-content p { font-size: 17px; line-height: 1.58; color: var(--text-secondary-dark); }
+  .move-impact {
+    display: inline-block; margin-top: 12px;
+    font-size: 13px; font-weight: 600;
+    background: rgba(94,158,255,0.12); color: var(--accent-blue-soft);
+    padding: 4px 12px; border-radius: 6px;
+  }
+
+  /* TIMELINE */
+  .timeline { margin-top: 48px; }
+  .timeline-item {
+    display: grid; grid-template-columns: 220px 1fr;
+    gap: 32px; padding: 32px 0;
+    border-top: 1px solid var(--divider-light);
+  }
+  .timeline-meta { }
+  .timeline-date {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--text-secondary-light); margin-bottom: 6px;
+  }
+  .timeline-company {
+    font-size: 15px; font-weight: 500; color: var(--accent-navy);
+  }
+  .timeline-content h3 {
+    font-size: 21px; font-weight: 600; margin-bottom: 8px; color: var(--text-primary-light);
+  }
+  .timeline-content ul {
+    list-style: none; padding: 0;
+  }
+  .timeline-content ul li {
+    font-size: 16px; line-height: 1.55; color: var(--text-secondary-light);
+    padding: 4px 0 4px 16px; position: relative;
+  }
+  .timeline-content ul li::before {
+    content: '→'; position: absolute; left: 0; color: var(--accent-blue);
+    font-size: 13px;
+  }
+
+  /* BIO */
+  .bio-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; align-items: start;
+  }
+  .bio-text h3 {
+    font-size: 28px; font-weight: 600; color: var(--text-primary-light);
+    letter-spacing: -0.01em; margin-bottom: 16px;
+  }
+  .bio-text p { font-size: 17px; line-height: 1.65; color: var(--text-secondary-light); margin-bottom: 16px; }
+  .stat-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .stat-card {
+    background: var(--bg-light); border-radius: 14px; padding: 24px;
+  }
+  .stat-number {
+    font-size: 32px; font-weight: 700; color: var(--accent-navy-light);
+    letter-spacing: -0.02em; line-height: 1;
+  }
+  .stat-label { font-size: 13px; color: var(--text-secondary-light); margin-top: 4px; }
+
+  /* CTA SECTION */
+  .contact-section {
+    background: var(--bg-black); text-align: center; padding: 100px 24px;
+  }
+  .contact-inner { max-width: 640px; margin: 0 auto; }
+  .contact-inner .eyebrow { color: #86868B; }
+  .contact-inner h2 {
+    font-size: 44px; font-weight: 700; color: var(--text-primary-dark);
+    letter-spacing: -0.015em; margin-bottom: 20px; line-height: 1.08;
+  }
+  .contact-inner p {
+    font-size: 19px; color: var(--text-secondary-dark); line-height: 1.55; margin-bottom: 40px;
+  }
+  .contact-details { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+  .contact-chip {
+    background: rgba(255,255,255,0.08); border-radius: 980px;
+    padding: 10px 20px; font-size: 15px; color: var(--text-secondary-dark);
+    border: 1px solid rgba(255,255,255,0.1);
+  }
+
+  /* ANIMATIONS */
+  .animate-on-scroll {
+    opacity: 0; transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.25,0.46,0.45,0.94),
+                transform 0.8s cubic-bezier(0.25,0.46,0.45,0.94);
+  }
+  .animate-on-scroll.visible { opacity: 1; transform: translateY(0); }
+  .delay-1 { transition-delay: 0.1s; }
+  .delay-2 { transition-delay: 0.2s; }
+  .delay-3 { transition-delay: 0.3s; }
+
+  /* BODY PROSE */
+  .prose { max-width: 680px; margin: 0 auto; }
+  .prose p { font-size: 18px; line-height: 1.65; margin-bottom: 20px; }
+  .light-section .prose p, .light-section-alt .prose p { color: var(--text-secondary-light); }
+  .dark-section .prose p { color: var(--text-secondary-dark); }
+
+  /* RESPONSIVE */
+  @media (max-width: 734px) {
+    .hero h1 { font-size: 36px; }
+    .hero-sub { font-size: 18px; }
+    .section-heading { font-size: 30px; }
+    section { padding: 64px 20px; }
+    .feature-grid { grid-template-columns: 1fr; }
+    .fit-grid { grid-template-columns: 1fr; }
+    .fit-cell:nth-child(odd) { border-right: none; }
+    .timeline-item { grid-template-columns: 1fr; gap: 8px; }
+    .bio-grid { grid-template-columns: 1fr; }
+    .stat-grid { grid-template-columns: 1fr 1fr; }
+    .move-item { grid-template-columns: 40px 1fr; gap: 16px; }
+    .nav-links { display: none; }
+    .contact-inner h2 { font-size: 30px; }
+  }
+  @media (min-width: 735px) and (max-width: 1068px) {
+    .hero h1 { font-size: 48px; }
+    .section-heading { font-size: 36px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-name">Parichit Sharma</span>
+  <ul class="nav-links">
+    <li><a href="#insights">Insights</a></li>
+    <li><a href="#fit">Ma candidature</a></li>
+    <li><a href="#90days">90 jours</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-eyebrow">Candidature · Team Lead Customer Success Manager · Lyon</p>
+    <h1>J'ai déjà fait<br>ce travail.<br>Sans le <span>titre.</span></h1>
+    <p class="hero-sub">73 enterprise clients. 23 feature launches. Churn réduit de 6%. Revenu augmenté de €160K. Ce que vous cherchez pour construire votre équipe CS — je l'ai construit en solo. Maintenant, je veux le faire avec une équipe.</p>
+    <div class="cta-group">
+      <a href="mailto:sparichit6@gmail.com" class="cta-button">Planifier un échange</a>
+      <a href="https://linkedin.com/in/parichit" class="cta-link">Voir mon LinkedIn →</a>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 1: Company Insights -->
+<section class="light-section" id="insights">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow">Intelligence marché</span>
+      <h2 class="section-heading">Ce que je sais de<br><span class="text-blue-light">votre défi réel</span></h2>
+      <p class="section-subheading">Au-delà de la fiche de poste — ce que les signaux du marché révèlent.</p>
+    </div>
+    <div class="feature-grid">
+      <div class="feature-card animate-on-scroll delay-1">
+        <span class="badge badge-green">Growth Signal</span>
+        <h3>L'IA + SEO est le nouveau terrain de compétition</h3>
+        <p>Les équipes marketing ne cherchent plus un outil SEO — elles cherchent une plateforme qui maximise le ROI de leur contenu avec la data. Vous opérez exactement à cette intersection. Mais l'adoption d'un outil AI-first exige un Customer Success qui pédagogue autant qu'il onboarde.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-2">
+        <span class="badge badge-blue">Market Intel</span>
+        <h3>100 collaborateurs : le moment charnière</h3>
+        <p>À votre stade, le CS passe d'une fonction réactive à un moteur de rétention structuré. Le Team Lead que vous recrutez ne gère pas simplement une équipe — il fonde le système qui permettra de doubler sans perdre la qualité client.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-3">
+        <span class="badge badge-orange">Opportunity Gap</span>
+        <h3>Les playbooks sont encore informels — c'est le signal</h3>
+        <p>La JD mentionne explicitement "améliorer les playbooks". Dans une scale-up en croissance, ça veut dire : les CSM font du bon travail, mais chacun à sa façon. Structurer l'équipe sans tuer l'agilité est le défi stratégique du poste.</p>
+      </div>
+      <div class="feature-card animate-on-scroll delay-1">
+        <span class="badge badge-purple">Competitor Lens</span>
+        <h3>Vos concurrents jouent sur le volume. Vous pouvez gagner sur la valeur.</h3>
+        <p>Des acteurs comme SEMrush ou BrightEdge ciblent l'entreprise avec des équipes CS massives. Votre avantage : un produit plus agile et un CS plus personnalisé. Mais ça n'existe que si vos CSM créent de vrais "power users" — des champions internes qui vendent pour vous.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 2: Why Me -->
+<section class="dark-section" id="fit">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow">Ma candidature</span>
+      <h2 class="section-heading">Built for <span class="text-blue-dark">this role.</span><br>Backed by results.</h2>
+      <p class="section-subheading">Chaque compétence que vous recherchez — avec la preuve concrète derrière.</p>
+    </div>
+    <div class="fit-grid animate-on-scroll">
+      <div class="fit-cell">
+        <div class="fit-label" style="color:#5E9EFF;">Ce que vous cherchez</div>
+        <h4>Adoption produit & lifecycle SaaS</h4>
+        <p>Expérience confirmée en SaaS, onboarding et activation.</p>
+      </div>
+      <div class="fit-cell">
+        <div class="fit-label" style="color:#34C759;">Ce que j'apporte</div>
+        <h4>+16% activation, 73 comptes enterprise</h4>
+        <p>Chez Upfluence et Global Blue, j'ai conçu des flows d'onboarding persona-based avec suivi KPI sur chaque étape du lifecycle — activation, engagement, rétention.</p>
+      </div>
+
+      <div class="fit-cell">
+        <div class="fit-label" style="color:#5E9EFF;">Ce que vous cherchez</div>
+        <h4>Pilotage par la data & prévention du churn</h4>
+        <p>Capacité à anticiper les risques clients via l'analyse.</p>
+      </div>
+      <div class="fit-cell">
+        <div class="fit-label" style="color:#34C759;">Ce que j'apporte</div>
+        <h4>15 dashboards, churn réduit de 6%</h4>
+        <p>Construit des tableaux de bord multi-KPI (ROAS, CPA, engagement, churn signals) qui ont réduit le temps de décision de 21% et permis d'anticiper les comptes à risque avant qu'ils ne partent.</p>
+      </div>
+
+      <div class="fit-cell">
+        <div class="fit-label" style="color:#5E9EFF;">Ce que vous cherchez</div>
+        <h4>Structuration des playbooks CS</h4>
+        <p>Améliorer onboarding, QBR, et processus d'adoption.</p>
+      </div>
+      <div class="fit-cell">
+        <div class="fit-label" style="color:#34C759;">Ce que j'apporte</div>
+        <h4>43+ ressources, frameworks pour 4 SaaS</h4>
+        <p>43 articles d'aide, guides d'onboarding et decks de training chez Upfluence. Chez Emergence, j'ai créé les campaign playbooks utilisés par 4 entreprises portfolio — réduisant le temps d'exécution de 40%.</p>
+      </div>
+
+      <div class="fit-cell">
+        <div class="fit-label" style="color:#5E9EFF;">Ce que vous cherchez</div>
+        <h4>Collaboration cross-fonctionnelle</h4>
+        <p>Travailler avec Product et Sales pour aligner l'adoption.</p>
+      </div>
+      <div class="fit-cell">
+        <div class="fit-label" style="color:#34C759;">Ce que j'apporte</div>
+        <h4>23 launches, 3 équipes coordonnées</h4>
+        <p>Coordonné 23 lancements de features chez Upfluence avec Product, Sales et Marketing — de la stratégie de messaging jusqu'au suivi d'adoption post-launch sur les comptes enterprise.</p>
+      </div>
+
+      <div class="fit-cell">
+        <div class="fit-label" style="color:#5E9EFF;">Ce que vous cherchez</div>
+        <h4>Connaissance SEO & outils marketing IA</h4>
+        <p>Contexte métier pour parler le langage de vos clients.</p>
+      </div>
+      <div class="fit-cell">
+        <div class="fit-label" style="color:#34C759;">Ce que j'apporte</div>
+        <h4>GEM + SEMrush + N8N + pratique terrain</h4>
+        <p>Formation Marketing Management à GEM avec cours dédiés SEO, SEM, et analytics. Utilisation quotidienne de SEMrush, GA4, et outils d'automatisation IA (N8N, Zapier) dans mes missions actuelles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 3: 90 Days -->
+<section class="light-section-alt" id="90days">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow">Stratégie</span>
+      <h2 class="section-heading">Trois mouvements<br>pour les <span class="text-blue-light">90 premiers jours</span></h2>
+      <p class="section-subheading">Des hypothèses structurées — pas des promesses. À valider avec vous.</p>
+    </div>
+  </div>
+</section>
+
+<section class="dark-section-black" style="padding-top:0; padding-bottom: 80px;">
+  <div class="section-inner" style="max-width:780px;">
+    <div class="moves-list animate-on-scroll">
+      <div class="move-item">
+        <div class="move-number">01</div>
+        <div class="move-content">
+          <div class="move-insight">Insight · Chaque CSM a ses propres réflexes</div>
+          <h3>Cartographier les pratiques réelles avant d'imposer un playbook</h3>
+          <p>Avant d'optimiser quoi que ce soit, je passerais 2-3 semaines à observer : comment chaque CSM conduit ses QBR, gère les comptes à risque, et définit un "power user". L'objectif n'est pas d'uniformiser — c'est d'identifier les meilleures pratiques déjà présentes dans l'équipe pour les systématiser.</p>
+          <span class="move-impact">→ Fondation pour un playbook ancré dans la réalité terrain</span>
+        </div>
+      </div>
+      <div class="move-item">
+        <div class="move-number">02</div>
+        <div class="move-content">
+          <div class="move-insight">Insight · L'adoption d'un outil IA-SEO dépend d'un champion interne</div>
+          <h3>Lancer un programme "Power User" sur les 10 comptes stratégiques</h3>
+          <p>J'explorerais un programme ciblé sur 10 comptes à fort potentiel : identifier l'utilisateur le plus avancé de chaque compte, lui offrir un accès anticipé aux nouvelles features, et en faire un relais interne. Un power user convaincu réduit le churn et génère de l'expansion organique sans intervention du CSM.</p>
+          <span class="move-impact">→ Rétention renforcée + signal d'expansion précoce</span>
+        </div>
+      </div>
+      <div class="move-item">
+        <div class="move-number">03</div>
+        <div class="move-content">
+          <div class="move-insight">Insight · Les données client sont souvent sous-exploitées en scale-up</div>
+          <h3>Construire un dashboard de santé client partagé avec Product et Sales</h3>
+          <p>J'explorerais la création d'un "health score" consolidant usage produit, fréquence de connexion, engagement aux QBR et tickets support — visible par CS, Product et Sales. Ce type de visibilité partagée permet d'anticiper le churn 6-8 semaines avant qu'il ne devienne irréversible.</p>
+          <span class="move-impact">→ Anticipation proactive du churn + alignement inter-équipes</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 4: Experience -->
+<section class="light-section" id="experience">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow">Parcours</span>
+      <h2 class="section-heading">L'expérience<br>derrière les chiffres</h2>
+    </div>
+    <div class="timeline animate-on-scroll">
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-date">Oct 2025 – Présent</div>
+          <div class="timeline-company">Emergence Software · Lyon</div>
+        </div>
+        <div class="timeline-content">
+          <h3>Product Marketing & Growth Strategy Consultant</h3>
+          <ul>
+            <li>Playbooks de croissance pour 4 entreprises SaaS portfolio — exécution en moins de 3 jours (-40% de temps)</li>
+            <li>Dashboard centralisé sur 8 KPIs × 4 canaux — reporting réduit de 46%</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-date">Feb – May 2025</div>
+          <div class="timeline-company">Global Blue · Paris</div>
+        </div>
+        <div class="timeline-content">
+          <h3>Associate Digital Marketing Manager</h3>
+          <ul>
+            <li>+16% activation partenaires · 1 324 utilisateurs onboardés</li>
+            <li>15 dashboards KPI multi-marchés — décisions 21% plus rapides</li>
+            <li>+7% rétention partenaires · +19% engagement comptes stratégiques (Chanel, Prada)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-date">Mar – Oct 2024</div>
+          <div class="timeline-company">Upfluence · Lyon</div>
+        </div>
+        <div class="timeline-content">
+          <h3>Associate Product Marketing Manager</h3>
+          <ul>
+            <li>+11.2% activation · churn réduit de 6% sur 73 comptes enterprise (France & APAC)</li>
+            <li>+€160K revenu trimestriel (+12%) via stratégies de rétention et upsell</li>
+            <li>23 features lancées avec coordination Product, Sales, Marketing</li>
+            <li>43+ ressources self-service réduisant la dépendance au support direct</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-meta">
+          <div class="timeline-date">Apr 2019 – Feb 2023</div>
+          <div class="timeline-company">ARTH · New Delhi</div>
+        </div>
+        <div class="timeline-content">
+          <h3>Product & Growth Marketing Manager</h3>
+          <ul>
+            <li>Expansion sur 200 km² en 11 mois · partenariats public + ONG</li>
+            <li>London Business School Real Innovation Award</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SECTION 5: Bio + Credibility -->
+<section class="dark-section" id="bio">
+  <div class="section-inner">
+    <div class="section-header animate-on-scroll">
+      <span class="eyebrow">Profil</span>
+      <h2 class="section-heading">Qui je suis,<br>au-delà du CV</h2>
+    </div>
+    <div class="bio-grid animate-on-scroll">
+      <div class="bio-text">
+        <h3>Le CS comme levier de croissance, pas comme service après-vente.</h3>
+        <p>J'ai passé 4 ans à traiter les clients enterprise comme des partenaires stratégiques — pas comme des tickets. Chez Upfluence à Lyon, j'ai appris ce que veut dire transformer la donnée usage en rétention concrète. C'est exactement ce que vous construisez à plus grande échelle.</p>
+        <p>GEM Grenoble m'a donné le cadre analytique. L'expérience terrain m'a appris que les playbooks ne valent rien sans adoption. Et mon parcours multiculturel — Inde, France, UK, APAC — me donne une lecture des dynamiques client que peu de candidats apportent dans un contexte européen.</p>
+        <p style="color:#A1A1A6; font-size:15px;">Basé à Lyon · Autorisé à travailler · Anglais C2 · Français professionnel</p>
+      </div>
+      <div class="stat-grid">
+        <div class="stat-card">
+          <div class="stat-number">73</div>
+          <div class="stat-label">comptes enterprise gérés en lifecycle SaaS</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">-6%</div>
+          <div class="stat-label">churn réduit via CRM automation & A/B testing</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">23</div>
+          <div class="stat-label">features lancées avec coordination 3 équipes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">+€160K</div>
+          <div class="stat-label">revenu trimestriel additionnel via rétention & upsell</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+  <div class="contact-inner">
+    <span class="eyebrow" style="display:block;text-align:center;font-size:13px;font-weight:500;letter-spacing:0.08em;text-transform:uppercase;color:#86868B;margin-bottom:12px;">Parlons-en</span>
+    <h2>Prêt à construire<br>votre équipe CS.</h2>
+    <p>Je suis disponible pour un premier échange à Lyon ou en visio. Le poste correspond à ce que je construis depuis 4 ans — avec l'ambition de le faire maintenant à l'échelle d'une équipe.</p>
+    <a href="mailto:sparichit6@gmail.com" class="cta-button">Écrire à Parichit</a>
+    <div class="contact-details">
+      <span class="contact-chip">📧 sparichit6@gmail.com</span>
+      <span class="contact-chip">📞 +33 7 52 98 35 75</span>
+      <span class="contact-chip">📍 Lyon, France</span>
+      <span class="contact-chip">🌐 linkedin.com/in/parichit</span>
+    </div>
+  </div>
+</section>
+
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -60px 0px' });
+
+  document.querySelectorAll('.animate-on-scroll').forEach(el => {
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
